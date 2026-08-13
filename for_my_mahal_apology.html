@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Mahal ❤️</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Georgia, "Times New Roman", serif;
+    background: radial-gradient(circle at top, #26345f 0%, #10152e 45%, #070a18 100%);
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+  }
+  .stars, .stars:before, .stars:after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle, rgba(255,255,255,.8) 1px, transparent 1.5px),
+      radial-gradient(circle, rgba(255,220,240,.6) 1px, transparent 1.5px);
+    background-size: 90px 90px, 140px 140px;
+    background-position: 10px 20px, 50px 80px;
+    animation: drift 20s linear infinite;
+    opacity: .5;
+  }
+  .stars:after { transform: translateY(40px); opacity: .25; animation-duration: 30s; }
+  @keyframes drift { to { transform: translateY(90px); } }
+
+  .card {
+    width: min(92vw, 560px);
+    min-height: 650px;
+    padding: 34px 26px;
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 28px;
+    background: rgba(255,255,255,.08);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 25px 80px rgba(0,0,0,.45);
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .moon { font-size: 56px; margin-bottom: 10px; animation: float 3s ease-in-out infinite; }
+  @keyframes float { 50% { transform: translateY(-8px); } }
+
+  h1 { margin: 0 0 8px; font-size: clamp(32px, 8vw, 52px); }
+  .subtitle { opacity: .82; font-style: italic; margin-bottom: 30px; }
+
+  .page { display: none; animation: fade .45s ease; }
+  .page.active { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  .message {
+    text-align: left;
+    line-height: 1.75;
+    font-size: 17px;
+    max-height: 410px;
+    overflow-y: auto;
+    padding: 6px 8px;
+  }
+  .message strong { color: #ffd6e7; }
+
+  button {
+    border: 0;
+    border-radius: 999px;
+    padding: 14px 24px;
+    margin: 10px 5px 0;
+    background: #fff;
+    color: #171b38;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(0,0,0,.22);
+    transition: transform .2s, box-shadow .2s;
+  }
+  button:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0,0,0,.3); }
+  .secondary { background: rgba(255,255,255,.14); color: white; border: 1px solid rgba(255,255,255,.2); }
+
+  .heart {
+    position: fixed;
+    z-index: 5;
+    font-size: 24px;
+    pointer-events: none;
+    animation: rise 1.8s ease-out forwards;
+  }
+  @keyframes rise {
+    from { transform: translateY(0) scale(.7); opacity: 1; }
+    to { transform: translateY(-220px) scale(1.3); opacity: 0; }
+  }
+
+  .signature { margin-top: 22px; font-style: italic; }
+  .small { opacity: .65; font-size: 13px; margin-top: 22px; }
+</style>
+</head>
+<body>
+<div class="stars"></div>
+
+<main class="card">
+  <section class="page active" id="page1">
+    <div class="moon">🌙</div>
+    <h1>For My Mahal</h1>
+    <div class="subtitle">A little something from your sleepy boyfriend 🥺❤️</div>
+    <button onclick="nextPage()">Tap to open 💌</button>
+  </section>
+
+  <section class="page" id="page2">
+    <div class="moon">🥺</div>
+    <h2>I know I messed up...</h2>
+    <div class="message">
+      <p><strong>Mahal,</strong></p>
+      <p>I know this is already the third time I accidentally fell asleep while waiting for you. 🥺</p>
+      <p>I know saying “sorry” again doesn't make it okay, especially when you've already experienced it more than once.</p>
+      <p>I understand why you got upset. You were giving me your time, and I made you wait.</p>
+      <p><strong>I'm really sorry, mahal. ❤️</strong></p>
+    </div>
+    <button onclick="nextPage()">Next →</button>
+  </section>
+
+  <section class="page" id="page3">
+    <div class="moon">❤️</div>
+    <h2>Please know this</h2>
+    <div class="message">
+      <p>I never want you to think that I don't value our time together.</p>
+      <p>I love talking to you, spending time with you, and waiting for those moments when we can finally talk after your work.</p>
+      <p>I'm not going to promise <em>“hindi na ako makakatulog ulit”</em> because I know I can't control everything. 😭</p>
+      <p>But I <strong>can promise to do better.</strong></p>
+    </div>
+    <button onclick="nextPage()">Next →</button>
+  </section>
+
+  <section class="page" id="page4">
+    <div class="moon">⏰</div>
+    <h2>My promise</h2>
+    <div class="message">
+      <p>Next time, if I'm really tired, I'll tell you instead of making you wait.</p>
+      <p>I'll set an alarm, and I'll be more responsible with our time.</p>
+      <p>I don't want my mistakes to make you feel unimportant.</p>
+      <p><strong>You are important to me. ❤️</strong></p>
+      <p>Thank you for being patient with me, even when I'm being your sleepy idiot. 🥺</p>
+    </div>
+    <button onclick="nextPage()">One more thing…</button>
+  </section>
+
+  <section class="page" id="page5">
+    <div class="moon">🫶</div>
+    <h2>One more thing...</h2>
+    <div class="message">
+      <p>I'm sorry, mahal.</p>
+      <p>I love you. ❤️</p>
+      <p>And I owe you <strong>one proper LDR date.</strong></p>
+      <p>You choose the day. I'll handle the rest. 😌</p>
+    </div>
+    <button onclick="sendHearts()">Tap for a hug 🤗</button>
+    <button class="secondary" onclick="restart()">Read again ↺</button>
+    <div class="signature">— Your sleepy boyfriend 🌙</div>
+    <div class="small">Made with love, not excuses. ❤️</div>
+  </section>
+</main>
+
+<script>
+let current = 1;
+function showPage(n) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page' + n).classList.add('active');
+  current = n;
+}
+function nextPage() {
+  if (current < 5) showPage(current + 1);
+}
+function restart() { showPage(1); }
+function sendHearts() {
+  for (let i = 0; i < 18; i++) {
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.textContent = Math.random() > .3 ? '❤️' : '🥺';
+    h.style.left = (10 + Math.random() * 80) + 'vw';
+    h.style.top = (55 + Math.random() * 25) + 'vh';
+    h.style.animationDelay = (Math.random() * .5) + 's';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 2300);
+  }
+}
+</script>
+</body>
+</html>
