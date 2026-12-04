@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Mii — Happy Monthsary</title>
+<style>
+:root{
+  --bg:#10162d;--panel:rgba(24,34,67,.82);--text:#f6f3ff;--muted:#c4c5e0;
+  --accent:#c7a8ff;--accent2:#82d7e8;--line:rgba(255,255,255,.16);
+  --shadow:0 18px 55px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Georgia,"Times New Roman",serif;color:var(--text);
+ background:radial-gradient(circle at 15% 15%,#393b79 0,transparent 32%),radial-gradient(circle at 85% 8%,#244d72 0,transparent 28%),linear-gradient(145deg,#0b1023,#171a3c 55%,#102b43);transition:background .5s,color .4s;overflow-x:hidden}
+body[data-theme="sunset"]{--bg:#24152b;--panel:rgba(65,34,53,.83);--text:#fff5ed;--muted:#f0cfc4;--accent:#ffb17a;--accent2:#ffd77d;--line:rgba(255,235,220,.2);background:radial-gradient(circle at 15% 12%,#9a4c60 0,transparent 34%),radial-gradient(circle at 85% 10%,#b66b48 0,transparent 30%),linear-gradient(145deg,#25152e,#552b45 58%,#813f45)}
+body[data-theme="ocean"]{--bg:#071f2b;--panel:rgba(9,49,61,.84);--text:#edffff;--muted:#b8dce0;--accent:#76e0d2;--accent2:#a6cfff;--line:rgba(220,255,255,.18);background:radial-gradient(circle at 15% 12%,#176c79 0,transparent 34%),radial-gradient(circle at 85% 10%,#315e91 0,transparent 30%),linear-gradient(145deg,#061c2b,#0b4050 58%,#123c58)}
+body[data-theme="paper"]{--bg:#f5eee2;--panel:rgba(255,252,246,.88);--text:#453c39;--muted:#756963;--accent:#b36f78;--accent2:#728b70;--line:rgba(90,70,60,.16);background:radial-gradient(circle at 10% 10%,#f2d9d4 0,transparent 34%),radial-gradient(circle at 90% 5%,#d8e2d0 0,transparent 30%),linear-gradient(145deg,#f6eee4,#efe2d8 55%,#e3e9dc)}
+button{font:inherit;cursor:pointer}
+.wrap{width:min(920px,92%);margin:auto;padding:24px 0 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font:700 12px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.themebox{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.themebox span{font:12px Arial,sans-serif;color:var(--muted);margin-right:3px}
+.theme{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:8px 11px;border-radius:99px;font:12px Arial,sans-serif}
+.theme.active{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 22%,transparent)}
+.hero{text-align:center;padding:70px 12px 48px}
+.kicker{font:12px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--accent2)}
+h1{font-size:clamp(42px,8vw,76px);font-weight:400;line-height:1.03;margin:18px 0 15px}
+h1 em{color:var(--accent);font-style:italic}
+.subtitle{font-size:18px;line-height:1.7;color:var(--muted);max-width:590px;margin:auto}
+.ornament{font-size:26px;letter-spacing:12px;color:var(--accent);margin-top:28px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,5vw,38px);box-shadow:var(--shadow);backdrop-filter:blur(12px);margin:18px 0}
+.panel h2{font-weight:400;font-size:30px;margin:0 0 12px}
+.panel p{color:var(--muted);font-size:16px;line-height:1.8;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:22px}
+.tile{min-height:145px;text-align:left;border:1px solid var(--line);background:rgba(255,255,255,.045);border-radius:18px;padding:19px;color:var(--text);transition:transform .2s,border-color .2s}
+.tile:hover{transform:translateY(-4px);border-color:var(--accent)}
+.tile .symbol{font-size:25px;display:block;margin-bottom:12px}
+.tile strong{font-size:17px;font-weight:400;display:block;margin-bottom:7px}
+.tile small{color:var(--muted);font:12px Arial,sans-serif;line-height:1.5}
+.letter{font-size:17px;line-height:1.95;color:var(--text);white-space:pre-line}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:25px}
+.primary,.secondary{border-radius:99px;padding:13px 21px;border:1px solid var(--accent);background:var(--accent);color:#20172a;font:600 13px Arial,sans-serif;letter-spacing:.03em}
+.secondary{background:transparent;color:var(--text);border-color:var(--line)}
+.footer{text-align:center;color:var(--muted);font:12px Arial,sans-serif;letter-spacing:.08em;margin-top:30px}
+.modal{position:fixed;inset:0;background:rgba(4,8,20,.68);display:none;place-items:center;padding:20px;z-index:5}
+.modal.show{display:grid;animation:fade .25s ease}
+.dialog{width:min(480px,100%);background:var(--panel);border:1px solid var(--line);border-radius:25px;padding:32px;text-align:center;box-shadow:var(--shadow);animation:pop .35s cubic-bezier(.2,.8,.2,1)}
+.dialog .big{font-size:38px;margin-bottom:10px}
+.dialog h3{font-size:28px;font-weight:400;margin:0 0 12px}
+.dialog p{color:var(--muted);font-size:16px;line-height:1.8;margin:0 0 22px}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:650px){.grid{grid-template-columns:1fr 1fr}.hero{padding-top:55px}.tile{min-height:130px}}
+@media(max-width:420px){.grid{grid-template-columns:1fr}.themebox{width:100%}.theme{padding:7px 9px}}
+</style>
+</head>
+<body data-theme="midnight">
+<div class="wrap">
+  <div class="top">
+    <div class="brand">A little page made for you</div>
+    <div class="themebox" aria-label="Choose a website theme">
+      <span>THEME</span>
+      <button class="theme active" data-pick="midnight">✦ Midnight</button>
+      <button class="theme" data-pick="sunset">☼ Sunset</button>
+      <button class="theme" data-pick="ocean">≈ Ocean</button>
+      <button class="theme" data-pick="paper">❀ Paper</button>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="kicker">To my favorite person</div>
+    <h1>Happy Monthsary,<br><em>Mii.</em></h1>
+    <p class="subtitle">No matter how ordinary a day feels, having you in my life gives it a little something special.</p>
+    <div class="ornament">✧ · ♡ · ✧</div>
+  </header>
+
+  <section class="panel">
+    <h2>A few things I adore about you</h2>
+    <p>Tap a little note. Each one is a small reminder of how much you mean to me.</p>
+    <div class="grid">
+      <button class="tile" data-title="Your laugh" data-note="I love hearing you laugh. It can turn an ordinary moment into one I want to remember."><span class="symbol">☾</span><strong>Your laugh</strong><small>A sound I never get tired of</small></button>
+      <button class="tile" data-title="Your voice" data-note="Even a simple hello from you can make my day feel lighter. I hope you never forget how special your voice is to me."><span class="symbol">♫</span><strong>Your voice</strong><small>My favorite little comfort</small></button>
+      <button class="tile" data-title="Your personality" data-note="I love the little things that make you you — your thoughts, your humor, and all the ways you see the world."><span class="symbol">✿</span><strong>Your personality</strong><small>All the little things that are you</small></button>
+      <button class="tile" data-title="Your strength" data-note="I admire you for continuing to do your best, even on tiring days. I hope you remember to be gentle with yourself, too."><span class="symbol">☀</span><strong>Your strength</strong><small>Keep shining, at your own pace</small></button>
+      <button class="tile" data-title="The little moments" data-note="The random talks, silly jokes, and quiet moments mean more to me than you might realize."><span class="symbol">♡</span><strong>Our moments</strong><small>Small memories, big meaning</small></button>
+      <button class="tile" data-title="Simply you" data-note="I don't need you to be perfect, Mii. I'm grateful for you as you are, and I hope you feel appreciated."><span class="symbol">✧</span><strong>Simply you</strong><small>My favorite person to know</small></button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>A note for you</h2>
+    <div class="letter">Mii,
+
+Happy monthsary. Thank you for being part of my days and for all the moments we've shared. I may not always find the perfect words, but I hope you never doubt that you matter to me.
+
+I miss you, I care about you, and I always want you to be safe and well. Please don't forget to eat your meals, take a break when you need one, and be kind to yourself.
+
+Here's to more little memories, more laughter, and more reasons to smile. I love you. ♡</div>
+    <div class="actions">
+      <button class="primary" id="surprise">Open your little surprise ✨</button>
+      <button class="secondary" id="backTop">Back to the top ↑</button>
+    </div>
+  </section>
+  <div class="footer">MADE WITH LOVE · JUST FOR MII</div>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="dialog">
+    <div class="big" id="modalIcon">♡</div>
+    <h3 id="modalTitle">A little note</h3>
+    <p id="modalText"></p>
+    <button class="primary" id="close">Close with a hug ♡</button>
+  </div>
+</div>
+<script>
+const body=document.body;
+document.querySelectorAll('.theme').forEach(btn=>btn.addEventListener('click',()=>{
+  body.dataset.theme=btn.dataset.pick;
+  document.querySelectorAll('.theme').forEach(b=>b.classList.toggle('active',b===btn));
+}));
+const modal=document.getElementById('modal');
+function openNote(title,note,icon='♡'){
+  document.getElementById('modalTitle').textContent=title;
+  document.getElementById('modalText').textContent=note;
+  document.getElementById('modalIcon').textContent=icon;
+  modal.classList.add('show');
+}
+function closeNote(){modal.classList.remove('show')}
+document.querySelectorAll('.tile').forEach(tile=>tile.addEventListener('click',()=>openNote(tile.dataset.title,tile.dataset.note,tile.querySelector('.symbol').textContent)));
+document.getElementById('surprise').addEventListener('click',()=>openNote('One more thing, Mii…','Whatever today looks like, I hope you feel loved, appreciated, and reminded that someone is cheering for you. Take care always. ♡','✧'));
+document.getElementById('close').addEventListener('click',closeNote);
+modal.addEventListener('click',e=>{if(e.target===modal)closeNote()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNote()});
+document.getElementById('backTop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+</script>
+</body>
+</html>
